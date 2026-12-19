@@ -17,11 +17,11 @@ const run=s=>vm.runInContext(s,ctx);
  location.hash='#menu?template='+template+'&lang=es&table=4';await run('render()');assert.ok(nodes['#app'].innerHTML.includes('theme-'+template));assert.ok(nodes['#app'].innerHTML.includes('Mesa 4'));assert.ok(nodes['#foodList'].innerHTML.includes('Burrata y tomates'));assert.ok(nodes['#foodList'].innerHTML.includes('Vegetariano'));
  }
  nodes['#dietFilter'].onchange({target:{value:'vegan'}});assert.ok(nodes['#foodList'].innerHTML.includes('Latte frío'));assert.ok(!nodes['#foodList'].innerHTML.includes('Hamburguesa'));
- location.hash='';await run('render()');assert.ok(nodes['#app'].innerHTML.includes('$9'));assert.ok(nodes['#app'].innerHTML.includes('Noir'));assert.ok(!nodes['#app'].innerHTML.includes('Sri Lankan cafés'));
+ location.hash='';await run('render()');assert.ok(nodes['#app'].innerHTML.includes('$40'));assert.ok(nodes['#app'].innerHTML.includes('href="/pricing"'));assert.ok(nodes['#app'].innerHTML.includes('Noir'));assert.ok(!nodes['#app'].innerHTML.includes('Sri Lankan cafés'));
  location.hash='#login';await run('render()');assert.ok(nodes['#app'].innerHTML.includes('Sign in'));
  run("ownerRest={id:'owner-test',suspended:false};subscription={plan:'pro',expires_at:null};requestUpgrade('pro')");
- assert.ok(nodes['#modal'].innerHTML.includes('Request plan renewal'));assert.ok(nodes['#modal'].innerHTML.includes('no automatic charge'));assert.ok(nodes['#modal'].innerHTML.includes('$9.00'));
- run("requestUpgrade('business')");assert.ok(nodes['#modal'].innerHTML.includes('$19.00'));assert.ok(nodes['#modal'].innerHTML.includes('No card details'));
+ assert.ok(nodes['#modal'].innerHTML.includes('Request plan renewal'));assert.ok(nodes['#modal'].innerHTML.includes('no automatic charge'));assert.ok(nodes['#modal'].innerHTML.includes('$40.00'));
+ run("requestUpgrade('business')");assert.ok(nodes['#modal'].innerHTML.includes('$120.00'));assert.ok(nodes['#modal'].innerHTML.includes('No card details'));
  run("ownerRest=null;subscription=null");location.hash='#operations';await run('render()');assert.equal(location.hash,'#login');
 
  const parsed=run("parseCSV("+JSON.stringify('Item name,Category,Price,Description\r\n"Burger, Deluxe",Mains,12,"Tasty ""special"""\r\n')+")");
