@@ -64,8 +64,8 @@ function validateImport(rows,menu,mode,files,paid){
 function csvCell(value){let s=String(value??'');if(/^[\s]*[=+\-@]/.test(s)||/^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
 function csvDocument(rows){return '\uFEFF'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n')}
 function downloadCSV(filename,rows){const url=URL.createObjectURL(new Blob([csvDocument(rows)],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function downloadImportTemplate(){downloadCSV('menutap-menu-template.csv',[IMPORT_FIELDS,['','Chicken Burger','Mains','Grilled chicken and lettuce','12.00','Yes','','chicken.jpg','',''],['','Iced Coffee','Drinks','Espresso over ice','4.50','Yes','','','','']])}
-function exportMenuCSV(){if(!ownerRest||!user)return;downloadCSV('menutap-'+ownerRest.slug+'.csv',[IMPORT_FIELDS,...data.items.map(i=>[i.id,i.name,i.category,i.description,i.price,i.available?'Yes':'No',publicImageUrl(i.image),'',i.labels.join('|'),data.restaurant.currency])]);}
+function downloadImportTemplate(){downloadCSV('zapmenu-menu-template.csv',[IMPORT_FIELDS,['','Chicken Burger','Mains','Grilled chicken and lettuce','12.00','Yes','','chicken.jpg','',''],['','Iced Coffee','Drinks','Espresso over ice','4.50','Yes','','','','']])}
+function exportMenuCSV(){if(!ownerRest||!user)return;downloadCSV('zapmenu-'+ownerRest.slug+'.csv',[IMPORT_FIELDS,...data.items.map(i=>[i.id,i.name,i.category,i.description,i.price,i.available?'Yes':'No',publicImageUrl(i.image),'',i.labels.join('|'),data.restaurant.currency])]);}
 let importState=null;
 function importScreen(){
  importState={rows:[],files:new Map(),mode:'add',rid:ownerRest.id,version:ownerRest.version,loading:false,name:''};

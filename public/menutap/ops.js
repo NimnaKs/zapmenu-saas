@@ -3,7 +3,7 @@ function requestUpgrade(plan){
  if(!ownerRest||busy||ownerRest.suspended||!['pro','business'].includes(plan))return;
  const v=PLANS[plan],renewal=effectivePlan()===plan;
  showModal(renewal?'Request plan renewal':'Review your plan',
- '<div class="checkout-summary"><div><h2>'+esc(v.name)+'</h2><p>'+esc(v.description)+'</p></div><div class="billing-price">'+usd(v.price)+'<small>/mo</small></div></div><form class="formgrid"><div class="menu-banner">Manual payment · no automatic charge</div><p>Submit your request for administrator review. Payment instructions and activation are arranged separately. No card details are collected by MenuTap.</p><label class="check"><input type="checkbox" required> I understand this request does not activate my plan or charge me.</label><div class="modal-actions"><button type="button" class="btn secondary" onclick="modal.close()">Cancel</button><button class="btn">Submit '+(renewal?'renewal':'request')+'</button></div></form>',async e=>{e.preventDefault();modal.close();await submitPlanRequest(plan)});
+ '<div class="checkout-summary"><div><h2>'+esc(v.name)+'</h2><p>'+esc(v.description)+'</p></div><div class="billing-price">'+usd(v.price)+'<small>/mo</small></div></div><form class="formgrid"><div class="menu-banner">Manual payment · no automatic charge</div><p>Submit your request for administrator review. Payment instructions and activation are arranged separately. No card details are collected by ZapMenu.</p><label class="check"><input type="checkbox" required> I understand this request does not activate my plan or charge me.</label><div class="modal-actions"><button type="button" class="btn secondary" onclick="modal.close()">Cancel</button><button class="btn">Submit '+(renewal?'renewal':'request')+'</button></div></form>',async e=>{e.preventDefault();modal.close();await submitPlanRequest(plan)});
 }
 function downloadJson(filename,value){
  const blob=new Blob([JSON.stringify(value,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
@@ -14,7 +14,7 @@ function appendMenuExport(){
 }
 async function exportOwnMenu(){
  if(!ownerRest||!user)return;const rid=ownerRest.id;
- try{const {data:row,error}=await sb.from(restaurantTable).select('slug,menu,published,version').eq('id',rid).eq('owner_id',user.id).single();if(error)throw error;downloadJson('menutap-'+row.slug+'-menu.json',{schema_version:1,exported_at:new Date().toISOString(),...row});toast('Menu export downloaded')}catch(e){toast(e.message||'Could not export menu')}
+ try{const {data:row,error}=await sb.from(restaurantTable).select('slug,menu,published,version').eq('id',rid).eq('owner_id',user.id).single();if(error)throw error;downloadJson('zapmenu-'+row.slug+'-menu.json',{schema_version:1,exported_at:new Date().toISOString(),...row});toast('Menu export downloaded')}catch(e){toast(e.message||'Could not export menu')}
 }
 const priorPlatformShell=platformShell;
 platformShell=function(){priorPlatformShell();const navEl=$('.sidenav');navEl.children[0].classList.toggle('active',location.hash==='#platform');navEl.insertAdjacentHTML('beforeend','<button class="'+(location.hash==='#operations'?'active':'')+'" onclick="go(\'#operations\')">'+icon('settings')+' Launch & operations</button>')};
@@ -35,5 +35,5 @@ async function loadOps(){
 async function exportPlatform(){
  if(!user||!isPlatformAdmin||!confirm('Export sensitive restaurant and billing data? Keep this file private.'))return;
  const b=$('#exportPlatform'),status=$('#exportStatus');b.disabled=true;status.textContent='Preparing export…';
- try{if(!await checkAdmin())throw new Error('Access denied');const spec=[[restaurantTable,'id'],['menutap_subscriptions','restaurant_id'],['menutap_upgrade_requests','id'],['menutap_payments','id'],['menutap_audit_log','id'],['menutap_feedback','id']];const out={schema_version:1,exported_at:new Date().toISOString()};for(const [name,key] of spec)out[name]=await allPages(name,'*',q=>q.order(key));if(!user||!await checkAdmin())throw new Error('Admin session expired');downloadJson('menutap-platform-'+new Date().toISOString().slice(0,10)+'.json',out);status.textContent='Export downloaded. Keep it private.'}catch(e){status.textContent=e.message||'Export failed'}finally{b.disabled=false}
+ try{if(!await checkAdmin())throw new Error('Access denied');const spec=[[restaurantTable,'id'],['menutap_subscriptions','restaurant_id'],['menutap_upgrade_requests','id'],['menutap_payments','id'],['menutap_audit_log','id'],['menutap_feedback','id']];const out={schema_version:1,exported_at:new Date().toISOString()};for(const [name,key] of spec)out[name]=await allPages(name,'*',q=>q.order(key));if(!user||!await checkAdmin())throw new Error('Admin session expired');downloadJson('zapmenu-platform-'+new Date().toISOString().slice(0,10)+'.json',out);status.textContent='Export downloaded. Keep it private.'}catch(e){status.textContent=e.message||'Export failed'}finally{b.disabled=false}
 }

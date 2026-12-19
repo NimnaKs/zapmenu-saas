@@ -65,12 +65,12 @@ export default function MenuTapApp() {
       if (!root.isConnected) return;
       const message = document.createElement('p');
       message.setAttribute('role', 'alert');
-      message.textContent = error.message || 'Unable to open MenuTap. Refresh the page to try again.';
+      message.textContent = error.message || 'Unable to open ZapMenu. Refresh the page to try again.';
       const panel = document.createElement('main');
       panel.className = 'container';
       panel.style.padding = '40px 0';
       const h1 = document.createElement('h1');
-      h1.textContent = 'Unable to open MenuTap';
+      h1.textContent = 'Unable to open ZapMenu';
       panel.append(h1, message);
       root.replaceChildren(panel);
     });
@@ -82,7 +82,7 @@ export default function MenuTapApp() {
       <div id="app" />
       <div id="toast" role="status" />
       <dialog id="modal" />
-      <noscript>MenuTap needs JavaScript to display your menu and dashboard.</noscript>
+      <noscript>ZapMenu needs JavaScript to display your menu and dashboard.</noscript>
     </>
   );
 }

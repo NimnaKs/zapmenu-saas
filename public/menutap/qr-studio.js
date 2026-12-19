@@ -45,7 +45,7 @@ function qrDrawCard(raw,s,table){
  const label=table?'TABLE '+table:(s.footer||'YOUR MENU, ONE SCAN AWAY');
  c.fillStyle=s.fg;const labelText=qrFitText(c,label,w-100,sticker?40:47,20,'Arial');c.fillText(labelText,w/2,sticker?885:poster?1058:1040);
  if(!sticker){c.fillStyle='#42534b';c.font='24px Arial';const sub=table?s.footer:'Open your phone camera to scan';c.fillText(qrFitText(c,sub,w-110,26,16,'Arial','normal'),w/2,poster?1127:1105)}
- c.fillStyle='#52655b';c.font='20px Arial';c.fillText('MenuTap',w/2,h-34);
+ c.fillStyle='#52655b';c.font='20px Arial';c.fillText('ZapMenu',w/2,h-34);
  return canvas;
 }
 function qrRenderBundle(s,table,validate=true){
@@ -55,13 +55,13 @@ function qrRenderBundle(s,table,validate=true){
  return {url,matrix,raw,card};
 }
 function qrStudioDownload(url,filename){const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove()}
-function qrFileStem(table){return 'menutap-'+(ownerRest?.slug||'restaurant')+(table?'-table-'+table.replace(/[^a-z0-9-]/gi,'-').slice(0,40):'-menu')}
+function qrFileStem(table){return 'zapmenu-'+(ownerRest?.slug||'restaurant')+(table?'-table-'+table.replace(/[^a-z0-9-]/gi,'-').slice(0,40):'-menu')}
 function qrRange(start,end,prefix='',pad=false){
  start=Number(start);end=Number(end);if(!Number.isInteger(start)||!Number.isInteger(end)||start<1||end<start||end>9999||end-start>=100)throw new Error('Choose up to 100 tables, numbered from 1 to 9999.');
  prefix=String(prefix).trim();const width=pad?Math.max(2,String(end).length):0;const tables=Array.from({length:end-start+1},(_,i)=>prefix+String(start+i).padStart(width,'0'));if(tables.some(t=>t.length>20))throw new Error('Table labels must be 20 characters or fewer.');return tables
 }
 function qrPage(){
- qrStudio={rid:ownerRest.id,design:'classic',fg:qrSafeColors(data.restaurant.accent,'#ffffff')?data.restaurant.accent:'#194b3d',bg:'#ffffff',restaurant:data.restaurant.name,headline:'SCAN TO VIEW MENU',footer:'Enjoy your meal',logoImage:null,current:null,token:0,working:false};
+ qrStudio={rid:ownerRest.id,design:'classic',fg:qrSafeColors(data.restaurant.accent,'#ffffff')?data.restaurant.accent:'#023a29',bg:'#ffffff',restaurant:data.restaurant.name,headline:'SCAN TO VIEW MENU',footer:'Enjoy your meal',logoImage:null,current:null,token:0,working:false};
  const s=qrStudio;
  $('#content').innerHTML=heading('QR Studio','Design branded QR codes and print-ready menu cards for your restaurant.')+
  '<div class="qr-studio-layout"><div class="qr-studio-controls"><section class="panel"><h2>Menu link</h2><p class="hint">Your restaurant URL stays the same, even when your menu changes.</p><div class="formgrid"><label>QR destination<select id="studioType"><option value="general">Restaurant menu</option><option value="table">Specific table</option></select></label><label id="studioTableField" hidden>Table label<input id="studioTable" maxlength="20" placeholder="e.g. 04"></label><label>Permanent QR link<input id="qrLink" readonly></label><div class="actions"><button class="btn secondary small" id="studioCopy" onclick="copyQR()">Copy link</button><a class="btn secondary small" id="studioOpen" target="_blank" rel="noopener">Open menu</a></div></div></section>'+
