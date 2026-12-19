@@ -1,0 +1,15 @@
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const component = fs.readFileSync('components/MenuTapApp.jsx','utf8');
+const files = [...component.matchAll(/^\s*'([^']+\.js)',/gm)].map(x=>x[1]);
+assert.ok(files.length >= 14);
+for (const file of files) assert.ok(fs.existsSync(path.join('public/menutap',file)), file);
+assert.equal(files.at(-1),'live.js');
+assert.ok(fs.existsSync('app/layout.jsx'));
+assert.ok(fs.existsSync('app/page.jsx'));
+assert.ok(fs.readFileSync('app/globals.css','utf8').includes('url(/assets/'));
+assert.ok(fs.existsSync('public/menutap/qr-tools.js'));
+assert.ok(fs.readFileSync('public/menutap/qr-studio.js','utf8').includes("script.src='/menutap/qr-tools.js'"));
+assert.ok(fs.existsSync('supabase/menutap_v6_business.sql'));
+console.log('PASS: Next.js App Router files, ordered runtime assets, CSS public assets and lazy QR export bundle');

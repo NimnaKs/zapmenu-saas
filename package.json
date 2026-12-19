@@ -1,0 +1,34 @@
+{
+  "name": "menutap-nextjs",
+  "version": "6.0.0",
+  "description": "MenuTap global QR restaurant SaaS — Next.js App Router edition",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node tests/next-port.test.cjs && node tests/global-menu.test.cjs && node tests/qr-studio.test.cjs",
+    "build:import": "esbuild src/xlsx-reader.js --bundle --minify --platform=browser --format=iife --outfile=public/menutap/xlsx-reader.js",
+    "build:qr": "esbuild src/qr-tools.js --bundle --minify --platform=browser --format=iife --outfile=public/menutap/qr-tools.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.1",
+    "jspdf": "4.2.1",
+    "jsqr": "1.4.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "read-excel-file": "9.3.29"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.80",
+    "esbuild": "0.25.12"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}
