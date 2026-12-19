@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node tests/next-port.test.cjs && node tests/global-menu.test.cjs && node tests/qr-studio.test.cjs",
+    "test": "node tests/next-port.test.cjs && node tests/global-menu.test.cjs && node tests/qr-studio.test.cjs && node tests/paddle-pricing.test.cjs",
     "build:import": "esbuild src/xlsx-reader.js --bundle --minify --platform=browser --format=iife --outfile=public/menutap/xlsx-reader.js",
     "build:qr": "esbuild src/qr-tools.js --bundle --minify --platform=browser --format=iife --outfile=public/menutap/qr-tools.js"
   },
@@ -15,6 +15,7 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "@paddle/paddle-js": "^1.6.6",
     "@supabase/supabase-js": "2.120.1",
     "jspdf": "4.2.1",
     "jsqr": "1.4.0",
