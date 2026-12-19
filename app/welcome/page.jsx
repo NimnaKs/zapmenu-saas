@@ -52,8 +52,8 @@ export default function WelcomePage() {
             <Link className="btn" href="/#admin">
               Go to restaurant dashboard
             </Link>
-            <Link className="btn secondary" href="/#menu">
-              Explore live demo menu
+            <Link className="btn secondary" href="/account">
+              Account &amp; billing
             </Link>
           </div>
         </section>

@@ -8,7 +8,7 @@ import { createClient } from '@supabase/supabase-js';
 import { getPaddleClientConfig } from '../lib/paddle-config';
 import { PRICING_TIERS, validatePricingTiers } from '../lib/pricing-tiers';
 
-function getSignedInEmail() {
+function getSignedInUser() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key) return Promise.resolve(null);
@@ -24,7 +24,11 @@ function getSignedInEmail() {
 
   return sb.auth
     .getSession()
-    .then(({ data }) => data?.session?.user?.email || null)
+    .then(({ data }) => {
+      const user = data?.session?.user;
+      if (!user) return null;
+      return { id: user.id, email: user.email || null };
+    })
     .catch(() => null);
 }
 
@@ -35,7 +39,8 @@ export default function PricingPageClient({ detectedCountry = null }) {
   const [interval, setInterval] = useState('month');
   const [priceMap, setPriceMap] = useState({});
   const [regionInfo, setRegionInfo] = useState({ currencyCode: '', countryCode: detectedCountry || '' });
-  const [customerEmail, setCustomerEmail] = useState(null);
+  const [signedInUser, setSignedInUser] = useState(null);
+  const customerEmail = signedInUser?.email || null;
   const [status, setStatus] = useState('loading'); // 'loading' | 'ready' | 'error'
   const [errorMessage, setErrorMessage] = useState('');
   const [openingPriceId, setOpeningPriceId] = useState('');
@@ -43,8 +48,8 @@ export default function PricingPageClient({ detectedCountry = null }) {
   useEffect(() => {
     let cancelled = false;
 
-    getSignedInEmail().then((email) => {
-      if (!cancelled && email) setCustomerEmail(email);
+    getSignedInUser().then((user) => {
+      if (!cancelled && user) setSignedInUser(user);
     });
 
     async function initAndPreview() {
@@ -151,6 +156,7 @@ export default function PricingPageClient({ detectedCountry = null }) {
       paddle.Checkout.open({
         items: [{ priceId, quantity: 1 }],
         ...(customerEmail ? { customer: { email: customerEmail } } : {}),
+        ...(signedInUser?.id ? { customData: { userId: signedInUser.id } } : {}),
         settings: {
           displayMode: 'overlay',
           variant: 'one-page',
