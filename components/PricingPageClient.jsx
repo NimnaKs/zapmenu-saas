@@ -185,11 +185,17 @@ export default function PricingPageClient({ detectedCountry = null }) {
             <Link href="/#menu">Live demo</Link>
           </nav>
           <div className="actions">
-            <Link className="btn ghost small" href="/#login">
-              Sign in
-            </Link>
-            <Link className="btn small" href="/#signup">
-              Get started
+            {customerEmail ? (
+              <Link className="btn ghost small" href="/account">
+                Account &amp; billing
+              </Link>
+            ) : (
+              <Link className="btn ghost small" href="/#login">
+                Sign in
+              </Link>
+            )}
+            <Link className="btn small" href="/#admin">
+              Dashboard
             </Link>
           </div>
         </header>
@@ -307,19 +313,50 @@ export default function PricingPageClient({ detectedCountry = null }) {
           <p>
             {customerEmail ? (
               <>
-                Signed in as <strong>{customerEmail}</strong> — your email will be prefilled at checkout.
+                Signed in as <strong>{customerEmail}</strong> — your email will be prefilled at
+                checkout and linked to your restaurant automatically.
               </>
             ) : (
               <>
-                Payment details are collected at trial signup; you will not be billed until your 7-day
-                free trial ends.
+                Already have a ZapMenu account?{' '}
+                <Link href="/#login" style={{ color: 'var(--brand)', fontWeight: 600, textDecoration: 'underline' }}>
+                  Sign in first
+                </Link>{' '}
+                to prefill your email and link your restaurant automatically—or subscribe right away
+                and create your account after checkout.
               </>
             )}
           </p>
           <p className="hint">
-            Prices shown are exact totals returned by Paddle for your location. Annual plans include two
-            months free compared to monthly billing.
+            Prices shown are exact totals returned by Paddle for your location. Payment details are
+            collected at trial signup; you will not be charged until your 7-day free trial ends.
           </p>
+        </section>
+
+        <section className="pricing-faq" aria-label="Frequently asked questions">
+          <div className="panel">
+            <h3>How does the 7-day free trial work?</h3>
+            <p>
+              Every plan includes a full 7-day free trial. You can explore themes, languages, QR
+              Studio, and analytics risk-free and cancel from your billing portal before the trial
+              ends.
+            </p>
+          </div>
+          <div className="panel">
+            <h3>Can I switch plans or cancel anytime?</h3>
+            <p>
+              Yes. Use the self-service Account &amp; Billing portal anytime to update your card,
+              download invoices, or cancel at the end of your current billing period—your access
+              continues until the period ends.
+            </p>
+          </div>
+          <div className="panel">
+            <h3>Do my table QR codes change if I update my menu?</h3>
+            <p>
+              Never. Your QR links are permanent. Update prices, dishes, or mark items sold out in
+              seconds without reprinting a single card.
+            </p>
+          </div>
         </section>
       </main>
 

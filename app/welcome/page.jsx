@@ -35,8 +35,11 @@ export default function WelcomePage() {
 
           <div className="welcome-steps">
             <div>
-              <b>1. Open your workspace</b>
-              <small>Sign in with the email you used at checkout to manage your restaurant.</small>
+              <b>1. Sign in or create your ZapMenu account</b>
+              <small>
+                Use the same email you entered at checkout so your subscription links to your
+                restaurant automatically.
+              </small>
             </div>
             <div>
               <b>2. Build or import your menu</b>
@@ -51,6 +54,9 @@ export default function WelcomePage() {
           <div className="actions welcome-actions">
             <Link className="btn" href="/#admin">
               Go to restaurant dashboard
+            </Link>
+            <Link className="btn secondary" href="/#signup">
+              Create account
             </Link>
             <Link className="btn secondary" href="/account">
               Account &amp; billing
